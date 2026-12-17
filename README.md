@@ -2,13 +2,13 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/crm?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=crm)
 
-[EspoCRM](https://www.espocrm.com/) is an open-source CRM: accounts, contacts, leads, opportunities with a sales pipeline, cases, calendar, tasks, email, reports and a portal for customers. You can add your own fields, entities and layouts without code. This template runs EspoCRM 10.0.8 on the official image with Postgres. The admin account is created on first boot, and live updates run over WebSocket, so it works as soon as the deploy finishes.
+[EspoCRM](https://www.espocrm.com/) is an open-source CRM: accounts, contacts, leads, opportunities with a sales pipeline, cases, calendar, tasks, email, reports and a portal for customers. You can add your own fields, entities and layouts without code. This template runs EspoCRM 10.1.7 on the official image with Postgres. The admin account is created on first boot, and live updates run over WebSocket, so it works as soon as the deploy finishes.
 
 ## About Hosting CRM (EspoCRM)
 
 There are two services: EspoCRM and Postgres.
 
-- **One EspoCRM service.** The web app, the job daemon (reminders, email fetching, workflows) and the WebSocket server run together in one container on the official 10.0.8 image. Upstream's Docker setup runs them as three containers that share volumes, which Railway can't do.
+- **One EspoCRM service.** The web app, the job daemon (reminders, email fetching, workflows) and the WebSocket server run together in one container on the official 10.1.7 image. Upstream's Docker setup runs them as three containers that share volumes, which Railway can't do.
 - **Admin ready on boot.** Log in as `admin` with a generated password. There is no installer page left open.
 - **Your changes persist.** Uploads, config, and the custom fields, entities, layouts and extensions you add are all kept on the one volume. Upgrading the image doesn't lose them.
 - **Live updates.** Notifications, the activity stream and open records refresh as they change, without polling.
@@ -39,6 +39,8 @@ There are two services: EspoCRM and Postgres.
 **Memory.** Around 160 MB at idle for EspoCRM (web server, job daemon and WebSocket server together) and 80 MB for Postgres.
 
 **Files and backups.** Uploads, config and customizations are on the EspoCRM volume, and records are in Postgres, so turn on Railway's volume backups for both services.
+
+**Email templates after 10.1.6.** Single-bracket placeholders for Text fields, such as `{Lead.description}`, are now HTML-escaped ([espocrm#3915](https://github.com/espocrm/espocrm/issues/3915)), so a Text field that held HTML shows the tags as text. Change the field to Wysiwyg, or write `{{{description}}}` instead (this only works when the email has a parent record).
 
 **Custom domain.** Add it in the EspoCRM service's Settings → Networking. Then set `ESPOCRM_SITE_URL` to `https://` followed by your domain. EspoCRM picks it up on the next boot, and live updates follow.
 
